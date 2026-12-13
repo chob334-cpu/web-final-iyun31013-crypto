@@ -100,6 +100,7 @@ async function searchMovie() {
         '<p class="message">영화를 검색하고 있습니다...</p>';
 
     awardResult.innerHTML = "";
+    searchBtn.disabled = true;
 
     try {
         if (typeof TMDB_KEY === "undefined" || !TMDB_KEY) {
@@ -107,7 +108,7 @@ async function searchMovie() {
         }
 
         const response = await fetch(
-            `${TMDB_URL}/search/movie?api_key=${TMDB_KEY}&query=${encodeURIComponent(keyword)}&language=ko-KR`
+            `${TMDB_URL}/search/movie?api_key=${TMDB_KEY}&query=${encodeURIComponent(keyword)}&language=ko-KR&page=1`
         );
 
         if (!response.ok) {
@@ -122,48 +123,98 @@ async function searchMovie() {
             return;
         }
 
-        // 첫 번째 검색 결과 표시
-        const movie = data.results[0];
+        // 검색 결과 최대 10개 표시
+        const movies = data.results.slice(0, 10);
 
-        showMovie(movie);
-        showAwards(movie.id);
+        showMovie(movies);
+
+        // 첫 번째 영화의 수상 정보 표시
+        showAwards(movies[0].id);
 
     } catch (error) {
         movieResult.innerHTML =
             `<p class="message">${escapeHTML(error.message)}</p>`;
+    } finally {
+        searchBtn.disabled = false;
     }
 }
 
 // 영화 정보 출력
-function showMovie(movie) {
-    const poster = movie.poster_path
-        ? IMAGE_URL + movie.poster_path
-        : "";
+function showMovie(movies) {
 
-    movieResult.innerHTML = `
-        <div class="movie-card">
-            ${poster
-                ? `<img src="${poster}" alt="영화 포스터">`
-                : `<div class="no-award">포스터 없음</div>`
-            }
-
-            <div class="movie-info">
-                <h2>${escapeHTML(movie.title)}</h2>
-                <p>개봉일: ${escapeHTML(movie.release_date || "정보 없음")}</p>
-                <p>평점: ${movie.vote_average || 0}</p>
-                <p>${escapeHTML(movie.overview || "줄거리 정보가 없습니다.")}</p>
-            </div>
-        </div>
+    let html = `
+        <h2 class="award-title">
+            검색 결과 (${movies.length}개)
+        </h2>
     `;
+
+    movies.forEach(function(movie) {
+
+        const poster = movie.poster_path
+            ? IMAGE_URL + movie.poster_path
+            : "";
+
+        const hasAward = awardData[movie.id];
+
+        html += `
+            <div class="movie-card">
+
+                ${poster
+                    ? `<img src="${escapeHTML(poster)}" alt="영화 포스터">`
+                    : `<div class="no-award">포스터 없음</div>`
+                }
+
+                <div class="movie-info">
+
+                    <h2>${escapeHTML(movie.title)}</h2>
+
+                    <p>
+                        개봉일:
+                        ${escapeHTML(movie.release_date || "정보 없음")}
+                    </p>
+
+                    <p>
+                        평점:
+                        ${Number(movie.vote_average || 0).toFixed(1)} / 10
+                    </p>
+
+                    <p>
+                        ${escapeHTML(
+                            movie.overview || "줄거리 정보가 없습니다."
+                        )}
+                    </p>
+
+                    <p>
+                        ${hasAward
+                            ? '<strong>🏆 수상작</strong>'
+                            : '<span>등록된 수상 정보 없음</span>'
+                        }
+                    </p>
+
+                    <button
+                        type="button"
+                        class="award-view-btn"
+                        data-movie-id="${Number(movie.id)}">
+                        수상 정보 보기
+                    </button>
+
+                </div>
+            </div>
+        `;
+    });
+
+    movieResult.innerHTML = html;
 }
 
 // 수상 정보 출력
 function showAwards(movieId) {
+
     const movieAwards = awardData[movieId];
 
     if (!movieAwards) {
         awardResult.innerHTML = `
-            <h2 class="award-title"> 수상 정보</h2>
+            <h2 class="award-title">🏆 수상 정보</h2>
+
             <div class="no-award">
                 현재 등록된 수상 정보가 없습니다.
             </div>
@@ -171,14 +222,26 @@ function showAwards(movieId) {
         return;
     }
 
-    let html = '<h2 class="award-title"> 수상 내역</h2>';
+    let html = `
+        <h2 class="award-title">🏆 수상 내역</h2>
+    `;
 
     movieAwards.awards.forEach(function(award) {
+
         html += `
             <div class="award-card">
+
                 <h3>${escapeHTML(award.name)}</h3>
-                <p>수상 연도: ${escapeHTML(award.year)}</p>
-                <p>${escapeHTML(award.result)}</p>
+
+                <p>
+                    수상 연도:
+                    ${escapeHTML(award.year)}
+                </p>
+
+                <p>
+                    ${escapeHTML(award.result)}
+                </p>
+
             </div>
         `;
     });
@@ -186,12 +249,31 @@ function showAwards(movieId) {
     awardResult.innerHTML = html;
 }
 
+// 검색 결과에서 수상 정보 버튼 클릭
+movieResult.addEventListener("click", function(event) {
+
+    const button = event.target.closest(".award-view-btn");
+
+    if (!button) return;
+
+    const movieId = Number(button.dataset.movieId);
+
+    showAwards(movieId);
+
+    awardResult.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+});
+
 // 검색 버튼 클릭
 searchBtn.addEventListener("click", searchMovie);
 
 // Enter 키 검색
 searchInput.addEventListener("keydown", function(event) {
+
     if (event.key === "Enter") {
         searchMovie();
     }
+
 });
