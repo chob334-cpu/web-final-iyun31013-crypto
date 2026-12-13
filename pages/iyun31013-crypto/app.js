@@ -5,13 +5,12 @@ const searchInput = document.getElementById("searchInput");
 const searchBtn = document.getElementById("searchBtn");
 const movieResult = document.getElementById("movieResult");
 const awardResult = document.getElementById("awardResult");
+const resultCount = document.getElementById("resultCount");
 
-// TMDB API 주소
-const TMDB_URL = "https://api.themoviedb.org/3";
-const IMAGE_URL = "https://image.tmdb.org/t/p/w500";
+let currentMovies = [];
 
 // 영화별 수상 정보
-// TMDB 영화 ID를 기준으로 연결합니다.
+// 등록된 영화에 한해 수상 정보를 표시합니다.
 const awardData = {
     496243: {
         awards: [
@@ -74,196 +73,156 @@ const awardData = {
     }
 };
 
-// HTML 특수문자 처리
-function escapeHTML(text) {
-    return String(text || "").replace(/[&<>"']/g, function(char) {
-        return {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#39;"
-        }[char];
-    });
-}
-
 // 영화 검색
 async function searchMovie() {
     const keyword = searchInput.value.trim();
 
     if (!keyword) {
         alert("영화 제목을 입력해 주세요.");
+        searchInput.focus();
         return;
     }
 
+    searchBtn.disabled = true;
+    searchBtn.textContent = "검색 중";
+
+    resultCount.textContent = "";
     movieResult.innerHTML =
         '<p class="message">영화를 검색하고 있습니다...</p>';
-
     awardResult.innerHTML = "";
-    searchBtn.disabled = true;
 
     try {
-        if (typeof TMDB_KEY === "undefined" || !TMDB_KEY) {
+        if (!getKey("TMDB_KEY")) {
             throw new Error("TMDB API 키를 확인해 주세요.");
         }
 
-        const response = await fetch(
-            `${TMDB_URL}/search/movie?api_key=${TMDB_KEY}&query=${encodeURIComponent(keyword)}&language=ko-KR&page=1`
-        );
+        const url = tmdbUrl("search/movie", {
+            query: keyword,
+            page: 1,
+            include_adult: false
+        });
 
-        if (!response.ok) {
-            throw new Error("영화 검색 요청에 실패했습니다.");
-        }
-
-        const data = await response.json();
+        const data = await fetchJSON(url);
 
         if (!data.results || data.results.length === 0) {
+            currentMovies = [];
+            resultCount.textContent = "검색 결과가 없습니다.";
             movieResult.innerHTML =
-                '<p class="message">검색 결과가 없습니다.</p>';
+                '<p class="message">다른 영화 제목으로 검색해 보세요.</p>';
             return;
         }
 
-        // 검색 결과 최대 10개 표시
-        const movies = data.results.slice(0, 10);
+        currentMovies = data.results.slice(0, 10);
 
-        showMovie(movies);
+        resultCount.textContent =
+            "검색 결과 " + currentMovies.length + "편";
 
-        // 첫 번째 영화의 수상 정보 표시
-        showAwards(movies[0].id);
+        showMovies(currentMovies);
 
     } catch (error) {
+        currentMovies = [];
+        resultCount.textContent = "";
         movieResult.innerHTML =
-            `<p class="message">${escapeHTML(error.message)}</p>`;
+            '<p class="message">' +
+            escapeHTML(error.message) +
+            '</p>';
     } finally {
         searchBtn.disabled = false;
+        searchBtn.textContent = "검색";
     }
 }
 
-// 영화 정보 출력
-function showMovie(movies) {
-
-    let html = `
-        <h2 class="award-title">
-            검색 결과 (${movies.length}개)
-        </h2>
-    `;
-
-    movies.forEach(function(movie) {
+// 검색 결과 여러 편 표시
+function showMovies(movies) {
+    movieResult.innerHTML = movies.map(function(movie) {
+        const title = escapeHTML(movie.title || "제목 정보 없음");
+        const date = escapeHTML(movie.release_date || "정보 없음");
+        const rating = Number(movie.vote_average || 0).toFixed(1);
 
         const poster = movie.poster_path
-            ? IMAGE_URL + movie.poster_path
-            : "";
+            ? `<img class="movie-poster"
+                    src="${posterUrl(movie.poster_path, "w342")}"
+                    alt="${title} 포스터">`
+            : '<div class="poster-fallback">포스터 없음</div>';
 
-        const hasAward = awardData[movie.id];
-
-        html += `
-            <div class="movie-card">
-
-                ${poster
-                    ? `<img src="${escapeHTML(poster)}" alt="영화 포스터">`
-                    : `<div class="no-award">포스터 없음</div>`
-                }
+        return `
+            <article class="movie-card">
+                ${poster}
 
                 <div class="movie-info">
-
-                    <h2>${escapeHTML(movie.title)}</h2>
-
-                    <p>
-                        개봉일:
-                        ${escapeHTML(movie.release_date || "정보 없음")}
-                    </p>
-
-                    <p>
-                        평점:
-                        ${Number(movie.vote_average || 0).toFixed(1)} / 10
-                    </p>
-
-                    <p>
-                        ${escapeHTML(
-                            movie.overview || "줄거리 정보가 없습니다."
-                        )}
-                    </p>
-
-                    <p>
-                        ${hasAward
-                            ? '<strong>🏆 수상작</strong>'
-                            : '<span>등록된 수상 정보 없음</span>'
-                        }
-                    </p>
+                    <h2>${title}</h2>
+                    <p>개봉일: ${date}</p>
+                    <span class="movie-rating">평점 ${rating}</span>
 
                     <button
                         type="button"
                         class="award-view-btn"
-                        data-movie-id="${Number(movie.id)}">
+                        data-movie-id="${Number(movie.id)}"
+                    >
                         수상 정보 보기
                     </button>
-
                 </div>
-            </div>
+            </article>
         `;
-    });
-
-    movieResult.innerHTML = html;
+    }).join("");
 }
 
-// 수상 정보 출력
+// 선택한 영화의 수상 정보 표시
 function showAwards(movieId) {
+    const movie = currentMovies.find(function(item) {
+        return Number(item.id) === Number(movieId);
+    });
 
-    const movieAwards = awardData[movieId];
-
-    if (!movieAwards) {
-        awardResult.innerHTML = `
-            <h2 class="award-title">🏆 수상 정보</h2>
-
-            <div class="no-award">
-                현재 등록된 수상 정보가 없습니다.
-            </div>
-        `;
+    if (!movie) {
         return;
     }
 
+    const movieAwards = awardData[movieId];
+
     let html = `
-        <h2 class="award-title">🏆 수상 내역</h2>
+        <h2 class="award-title">
+            ${escapeHTML(movie.title)} 수상 내역
+        </h2>
     `;
 
-    movieAwards.awards.forEach(function(award) {
-
+    if (!movieAwards) {
         html += `
-            <div class="award-card">
-
-                <h3>${escapeHTML(award.name)}</h3>
-
-                <p>
-                    수상 연도:
-                    ${escapeHTML(award.year)}
-                </p>
-
-                <p>
-                    ${escapeHTML(award.result)}
-                </p>
-
+            <div class="message">
+                이 영화는 아직 수상 정보가 등록되어 있지 않습니다.
             </div>
+        `;
+
+        awardResult.innerHTML = html;
+        return;
+    }
+
+    movieAwards.awards.forEach(function(award) {
+        html += `
+            <article class="award-card">
+                <h3>${escapeHTML(award.name)}</h3>
+                <p>수상 연도: ${escapeHTML(award.year)}</p>
+                <p>${escapeHTML(award.result)}</p>
+            </article>
         `;
     });
 
     awardResult.innerHTML = html;
-}
-
-// 검색 결과에서 수상 정보 버튼 클릭
-movieResult.addEventListener("click", function(event) {
-
-    const button = event.target.closest(".award-view-btn");
-
-    if (!button) return;
-
-    const movieId = Number(button.dataset.movieId);
-
-    showAwards(movieId);
 
     awardResult.scrollIntoView({
         behavior: "smooth",
         block: "start"
     });
+}
+
+// 영화 카드의 수상 정보 버튼 클릭
+movieResult.addEventListener("click", function(event) {
+    const button = event.target.closest(".award-view-btn");
+
+    if (!button) {
+        return;
+    }
+
+    showAwards(button.dataset.movieId);
 });
 
 // 검색 버튼 클릭
@@ -271,9 +230,7 @@ searchBtn.addEventListener("click", searchMovie);
 
 // Enter 키 검색
 searchInput.addEventListener("keydown", function(event) {
-
     if (event.key === "Enter") {
         searchMovie();
     }
-
 });
