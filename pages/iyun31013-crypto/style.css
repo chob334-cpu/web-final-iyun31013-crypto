@@ -1,90 +1,231 @@
 
-/* ===== 검색 결과 및 수상 정보 기능 추가 ===== */
+/* 영화 수상작 검색 페이지 */
 
-/* 영화 검색 결과 간격 */
-#movieResult {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
+:root {
+    --accent: #4d8892;
 }
 
-/* 영화 카드 */
+.page-heading {
+    margin: 28px 0 22px;
+}
+
+.page-heading h1 {
+    margin-bottom: 8px;
+    font-size: 1.7rem;
+}
+
+.page-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.search-area {
+    display: flex;
+    gap: 9px;
+    margin: 20px 0;
+}
+
+.search-area input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 15px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    outline: none;
+}
+
+.search-area input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(77, 136, 146, 0.12);
+}
+
+.search-area button {
+    padding: 0 23px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--accent);
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.search-area button:hover {
+    filter: brightness(0.92);
+}
+
+.search-area button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.result-count {
+    min-height: 24px;
+    margin: 18px 0 12px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
 .movie-card {
-    width: 100%;
-    transition: box-shadow 0.2s;
+    display: flex;
+    gap: 15px;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: var(--surface);
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .movie-card:hover {
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border-color: var(--accent);
+    box-shadow: 0 4px 14px rgba(31, 35, 40, 0.06);
 }
 
-/* 영화 제목 */
+.movie-poster {
+    flex: 0 0 105px;
+    width: 105px;
+    height: 158px;
+    border-radius: 7px;
+    background: var(--line);
+    object-fit: cover;
+}
+
+.poster-fallback {
+    display: flex;
+    flex: 0 0 105px;
+    width: 105px;
+    height: 158px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    background: #e8ebef;
+    color: #777;
+    font-size: 0.85rem;
+}
+
+.movie-info {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
 .movie-info h2 {
-    color: #283b55;
-    font-size: 21px;
+    margin: 3px 0 8px;
+    font-size: 1.05rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
 }
 
-/* 수상 여부 */
-.movie-info strong {
+.movie-info p {
+    margin: 3px 0;
+    color: var(--muted);
+    font-size: 0.86rem;
+}
+
+.movie-rating {
     display: inline-block;
-    margin: 8px 0;
-    padding: 6px 12px;
-    background: #fff5d9;
-    color: #98701b;
+    margin-top: 5px;
+    padding: 3px 8px;
     border-radius: 20px;
-    font-size: 13px;
+    background: #eef3f4;
+    color: #3c737c;
+    font-size: 0.8rem;
+    font-weight: 700;
 }
 
-/* 수상 정보 버튼 */
 .award-view-btn {
-    margin-top: 10px;
-    padding: 10px 18px;
-    border: none;
-    border-radius: 6px;
-    background: #283b55;
-    color: white;
+    margin-top: auto;
+    padding: 8px 12px;
+    border: 1px solid var(--accent);
+    border-radius: 7px;
+    background: white;
+    color: var(--accent);
+    font: inherit;
+    font-size: 0.82rem;
     cursor: pointer;
-    font-size: 14px;
 }
 
 .award-view-btn:hover {
-    background: #405c80;
+    background: var(--accent);
+    color: white;
 }
 
-/* 수상 정보 제목 */
+.award-section {
+    margin: 30px 0;
+}
+
 .award-title {
-    margin-top: 30px;
-    padding-bottom: 12px;
-    border-bottom: 2px solid #d5ad43;
+    margin-bottom: 14px;
+    font-size: 1.3rem;
 }
 
-/* 수상 정보 카드 */
 .award-card {
-    transition: transform 0.2s;
+    margin-bottom: 12px;
+    padding: 17px;
+    border: 1px solid var(--line);
+    border-left: 4px solid #d5ad43;
+    border-radius: 9px;
+    background: var(--surface);
 }
 
-.award-card:hover {
-    transform: translateY(-2px);
+.award-card h3 {
+    margin: 0 0 7px;
+    font-size: 1rem;
 }
 
-/* 검색 중 버튼 */
-.search-area button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
+.award-card p {
+    margin: 4px 0;
+    color: var(--muted);
+    font-size: 0.9rem;
 }
 
-/* 모바일 화면 */
-@media (max-width: 550px) {
+.message {
+    grid-column: 1 / -1;
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--muted);
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+    .movie-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 420px) {
     .movie-card {
-        flex-direction: column;
+        gap: 11px;
+        padding: 10px;
     }
 
-    .movie-card img {
-        width: 130px;
-        height: 195px;
+    .movie-poster,
+    .poster-fallback {
+        flex-basis: 88px;
+        width: 88px;
+        height: 132px;
     }
 
     .movie-info h2 {
-        font-size: 18px;
+        font-size: 0.95rem;
+    }
+
+    .search-area button {
+        padding: 0 16px;
     }
 }
