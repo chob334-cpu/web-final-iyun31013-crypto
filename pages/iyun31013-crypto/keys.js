@@ -1,2 +1,4 @@
-const TMDB_KEY = "fc8ef90258d317b893066e111f65e5ab";
-const TMDB_KEY = "비공개";
+
+const KEYS = {
+    TMDB_KEY: "fc8ef90258d317b893066e111f65e5ab"
+};
