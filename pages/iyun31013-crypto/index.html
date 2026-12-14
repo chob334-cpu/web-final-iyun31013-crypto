@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>영화 수상작 검색 | CINEMA TROPHY</title>
+    <title>영화 수상작 검색 | FILMLOG</title>
 
     <link rel="stylesheet" href="../../common.css">
     <link rel="stylesheet" href="style.css">
@@ -14,22 +14,28 @@
     <header id="site-header"></header>
 
     <main>
-        <h1>영화 수상작 검색</h1>
-        <p class="page-description">
-            영화 제목을 검색하고 주요 시상식 수상 기록을 확인해 보세요.
-        </p>
+        <section class="page-heading">
+            <h1>영화 수상작 검색</h1>
+            <p class="page-description">
+                영화 제목을 검색하고 주요 시상식 수상 기록을 확인해 보세요.
+            </p>
+        </section>
 
         <section class="search-area">
             <input
                 type="search"
                 id="searchInput"
                 placeholder="영화 제목을 입력하세요."
+                aria-label="영화 제목 검색"
             >
             <button type="button" id="searchBtn">검색</button>
         </section>
 
-        <section id="movieResult"></section>
-        <section id="awardResult"></section>
+        <p id="resultCount" class="result-count"></p>
+
+        <section id="movieResult" class="movie-grid"></section>
+
+        <section id="awardResult" class="award-section"></section>
     </main>
 
     <footer id="site-footer"></footer>
