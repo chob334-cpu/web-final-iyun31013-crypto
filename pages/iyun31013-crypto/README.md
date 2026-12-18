@@ -39,12 +39,31 @@
 
 | 받아 간 사람 아이디 | PR 링크 |
 |---|---|
+|sso1126 |https://sso1126.github.io/web-final/pages/sso1126/ |
+|hagg0707 |https://hagg0707.github.io/web-final/pages/hagg0707/index.html |
+|junwoo7420-tech |https://junwoo7420-tech.github.io/web-final/pages/junwoo7420/index.html |
 | | |
-
+| | |
+| | |
+| | |
+| | |
+| | |
+| | |
+| | |
+| | |
+| | |
+| | |
+| | |
 받은 PR(인바운드: 내 사이트 메뉴에 단 동료 페이지)
 
 | 보낸 사람 아이디 | 페이지 이름 | PR 링크 |
 |---|---|---|
+|sso1126| ChromaCel |https://sso1126.github.io/web-final/pages/sso1126/ |
+|hagg0707| 영화 플러스원 |https://hagg0707.github.io/web-final/pages/hagg0707/index.html |
+|junwoo7420-tech|랜덤 영화 추천 |https://junwoo7420-tech.github.io/web-final/pages/junwoo7420/index.html |
+
+
+
 | | | |
 
 ## 첫 사용자 의견과 고친 것
