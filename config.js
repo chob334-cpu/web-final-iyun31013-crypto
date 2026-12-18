@@ -8,6 +8,8 @@ const CONFIG = {
     { id: "kimkisongasd7-droid", name: "애니북 아카이브" },
     { id: "sso1126", name: "ANIMOTION" },
     { id: "junwoo7420-tech", name: "영화관" }, 
-    { id: "hagg0707", name: "영화 플러스원" }
+    { id: "g0707", name: "영화 플러스원" },
+    { id: "tpjgmjwgddp-dot", name: "하루 영양" }, 
+
   ]
 };
