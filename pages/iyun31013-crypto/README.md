@@ -42,18 +42,11 @@
 |sso1126 |https://sso1126.github.io/web-final/pages/sso1126/ |
 |hagg0707 |https://hagg0707.github.io/web-final/pages/hagg0707/index.html |
 |junwoo7420-tech |https://junwoo7420-tech.github.io/web-final/pages/junwoo7420/index.html |
-| kimkisongasd7-droid .|https://kimkisongasd7-droid.github.io/web-final/pages/kimkisongasd7-droid/ |
+| kimkisongasd7-droid|https://kimkisongasd7-droid.github.io/web-final/pages/kimkisongasd7-droid/ |
+|tpjgmjwgddp-dot |https://tpjgmjwgddp-dot.github.io/web-final/pages/tpjgmjwgddp-dot/ |
 | | |
 | | |
-| | |
-| | |
-| | |
-| | |
-| | |
-| | |
-| | |
-| | |
-| | |
+
 받은 PR(인바운드: 내 사이트 메뉴에 단 동료 페이지)
 
 | 보낸 사람 아이디 | 페이지 이름 | PR 링크 |
@@ -62,6 +55,7 @@
 |hagg0707| 영화 플러스원 |https://hagg0707.github.io/web-final/pages/hagg0707/index.html |
 |junwoo7420-tech|랜덤 영화 추천 |https://junwoo7420-tech.github.io/web-final/pages/junwoo7420/index.html |
 | kimkisongasd7-droid .| 애니북 아카이브|https://kimkisongasd7-droid.github.io/web-final/pages/kimkisongasd7-droid/ |
+|tpjgmjwgddp-dot|하루 영양 |https://tpjgmjwgddp-dot.github.io/web-final/pages/tpjgmjwgddp-dot/ |
 
 
 
