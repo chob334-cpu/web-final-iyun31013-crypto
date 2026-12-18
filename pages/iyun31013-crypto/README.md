@@ -42,7 +42,7 @@
 |sso1126 |https://sso1126.github.io/web-final/pages/sso1126/ |
 |hagg0707 |https://hagg0707.github.io/web-final/pages/hagg0707/index.html |
 |junwoo7420-tech |https://junwoo7420-tech.github.io/web-final/pages/junwoo7420/index.html |
-| | |
+| kimkisongasd7-droid .|https://kimkisongasd7-droid.github.io/web-final/pages/kimkisongasd7-droid/ |
 | | |
 | | |
 | | |
@@ -61,6 +61,7 @@
 |sso1126| ChromaCel |https://sso1126.github.io/web-final/pages/sso1126/ |
 |hagg0707| 영화 플러스원 |https://hagg0707.github.io/web-final/pages/hagg0707/index.html |
 |junwoo7420-tech|랜덤 영화 추천 |https://junwoo7420-tech.github.io/web-final/pages/junwoo7420/index.html |
+| kimkisongasd7-droid .| 애니북 아카이브|https://kimkisongasd7-droid.github.io/web-final/pages/kimkisongasd7-droid/ |
 
 
 
