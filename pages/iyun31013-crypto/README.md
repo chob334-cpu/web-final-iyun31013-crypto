@@ -39,7 +39,6 @@
 
 | 받아 간 사람 아이디 | PR 링크 |
 |---|---|
-|sso1126 |https://sso1126.github.io/web-final/pages/sso1126/ |
 |hagg0707 |https://hagg0707.github.io/web-final/pages/hagg0707/index.html |
 |junwoo7420-tech |https://junwoo7420-tech.github.io/web-final/pages/junwoo7420/index.html |
 | kimkisongasd7-droid|https://kimkisongasd7-droid.github.io/web-final/pages/kimkisongasd7-droid/ |
