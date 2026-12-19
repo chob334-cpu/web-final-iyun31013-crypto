@@ -10,6 +10,6 @@ const CONFIG = {
     { id: "junwoo7420-tech", name: "영화관" }, 
     { id: "g0707", name: "영화 플러스원" },
     { id: "tpjgmjwgddp-dot", name: "하루 영양" }, 
-
+    { id: "2651017", name: "영화 OST·테마곡 아카이브" }, 
   ]
 };
