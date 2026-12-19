@@ -11,5 +11,8 @@ const CONFIG = {
     { id: "g0707", name: "영화 플러스원" },
     { id: "tpjgmjwgddp-dot", name: "하루 영양" }, 
     { id: "2651017", name: "영화 OST·테마곡 아카이브" }, 
+    { id: "jungshyeok", name: "시네필의 영화 한 편" }, 
+    { id: "yodihtini", name: "만화방" }, 
+
   ]
 };
