@@ -13,6 +13,11 @@ const CONFIG = {
     { id: "2651017", name: "영화 OST·테마곡 아카이브" }, 
     { id: "jungshyeok", name: "시네필의 영화 한 편" }, 
     { id: "yodihtini", name: "만화방" }, 
+    { id: " 030-4aud", name: "영화 플러스원" }, 
+    { id: "nan041768-ui", name: "Movie Board" }, 
+    { id: "hagg0707", name: "영화 플러스원" }, 
+    { id: "", name: "" }, 
+    { id: "", name: "" }, 
 
   ]
 };

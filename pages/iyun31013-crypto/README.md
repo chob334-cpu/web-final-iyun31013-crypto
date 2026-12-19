@@ -45,8 +45,10 @@
 | kimkisongasd7-droid|https://kimkisongasd7-droid.github.io/web-final/pages/kimkisongasd7-droid/ |
 |tpjgmjwgddp-dot |https://tpjgmjwgddp-dot.github.io/web-final/pages/tpjgmjwgddp-dot/ |
 | 2651017|https://2651017.github.io/web-final/pages/2651017/|
-| | |
-| | |
+|nan041768-ui |https://nan041768-ui.github.io/web-final/pages/nan041768-ui/ |
+|030-4aud | https://030-4aud.github.io/web-final/pages/030-4aud/|
+| yodihtini |https://yodihtini.github.io/web-final/pages/yodihtini/|
+
 
 받은 PR(인바운드: 내 사이트 메뉴에 단 동료 페이지)
 
@@ -58,10 +60,12 @@
 | kimkisongasd7-droid .| 애니북 아카이브|https://kimkisongasd7-droid.github.io/web-final/pages/kimkisongasd7-droid/ |
 |tpjgmjwgddp-dot|하루 영양 |https://tpjgmjwgddp-dot.github.io/web-final/pages/tpjgmjwgddp-dot/ |
 | 2651017| 영화 OST·테마곡 아카이브|https://2651017.github.io/web-final/pages/2651017/|
+|nan041768-ui|웹개발기초 전시관 |https://nan041768-ui.github.io/web-final/pages/nan041768-ui/ |
+|030-4aud|영화 플러스원 | https://030-4aud.github.io/web-final/pages/030-4aud/|
+| yodihtini |만화방 |https://yodihtini.github.io/web-final/pages/yodihtini/|
 
 
-
-| | | |
+| | | -
 
 ## 첫 사용자 의견과 고친 것
 - 받은 의견 3줄 :
