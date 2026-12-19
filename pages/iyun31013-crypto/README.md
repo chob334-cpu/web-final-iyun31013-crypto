@@ -44,7 +44,7 @@
 |junwoo7420-tech |https://junwoo7420-tech.github.io/web-final/pages/junwoo7420/index.html |
 | kimkisongasd7-droid|https://kimkisongasd7-droid.github.io/web-final/pages/kimkisongasd7-droid/ |
 |tpjgmjwgddp-dot |https://tpjgmjwgddp-dot.github.io/web-final/pages/tpjgmjwgddp-dot/ |
-| | |
+| 2651017|https://2651017.github.io/web-final/pages/2651017/|
 | | |
 
 받은 PR(인바운드: 내 사이트 메뉴에 단 동료 페이지)
@@ -56,6 +56,7 @@
 |junwoo7420-tech|랜덤 영화 추천 |https://junwoo7420-tech.github.io/web-final/pages/junwoo7420/index.html |
 | kimkisongasd7-droid .| 애니북 아카이브|https://kimkisongasd7-droid.github.io/web-final/pages/kimkisongasd7-droid/ |
 |tpjgmjwgddp-dot|하루 영양 |https://tpjgmjwgddp-dot.github.io/web-final/pages/tpjgmjwgddp-dot/ |
+| 2651017| 영화 OST·테마곡 아카이브|https://2651017.github.io/web-final/pages/2651017/|
 
 
 
